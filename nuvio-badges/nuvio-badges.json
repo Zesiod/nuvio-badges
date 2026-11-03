@@ -1,0 +1,250 @@
+{
+  "groups": [
+    {
+      "id": "deutsch",
+      "name": "Deutsch",
+      "color": "#FFFFCC00",
+      "isExpanded": true
+    },
+    {
+      "id": "russisch",
+      "name": "Russisch",
+      "color": "#FF0039A6",
+      "isExpanded": true
+    },
+    {
+      "id": "bild",
+      "name": "Bild",
+      "color": "#FFFFFFFF",
+      "isExpanded": true
+    },
+    {
+      "id": "quelle",
+      "name": "Quelle",
+      "color": "#FF8A8A8A",
+      "isExpanded": true
+    },
+    {
+      "id": "staffel",
+      "name": "Staffel",
+      "color": "#FFC4B5FD",
+      "isExpanded": true
+    },
+    {
+      "id": "sprache",
+      "name": "Andere Sprache",
+      "color": "#FFB42318",
+      "isExpanded": true
+    }
+  ],
+  "filters": [
+    {
+      "id": "sen-deutsch",
+      "groupId": "deutsch",
+      "type": "filter",
+      "name": "DEUTSCH",
+      "pattern": "(?s)\\u2060\\u200d\\u200b\\u200b",
+      "imageURL": "https://raw.githubusercontent.com/DEIN-GITHUB-NAME/nuvio-badges/main/icons/deutsch.png?v=1",
+      "isEnabled": true,
+      "tagColor": "#00000000",
+      "tagStyle": "filled",
+      "textColor": "#FFFFFFFF",
+      "borderColor": "#00000000"
+    },
+    {
+      "id": "sen-russkiy",
+      "groupId": "russisch",
+      "type": "filter",
+      "name": "РУССКИЙ",
+      "pattern": "(?s)\\u2060\\u200d\\u200b\\u200c",
+      "imageURL": "https://raw.githubusercontent.com/DEIN-GITHUB-NAME/nuvio-badges/main/icons/russkiy.png?v=1",
+      "isEnabled": true,
+      "tagColor": "#00000000",
+      "tagStyle": "filled",
+      "textColor": "#FFFFFFFF",
+      "borderColor": "#00000000"
+    },
+    {
+      "id": "sen-mehrsprachig",
+      "groupId": "sprache",
+      "type": "filter",
+      "name": "MEHRSPRACHIG",
+      "pattern": "(?s)\\u2060\\u200d\\u200b\\u200d",
+      "imageURL": "https://raw.githubusercontent.com/DEIN-GITHUB-NAME/nuvio-badges/main/icons/mehrsprachig.png?v=1",
+      "isEnabled": true,
+      "tagColor": "#00000000",
+      "tagStyle": "filled",
+      "textColor": "#FFFFFFFF",
+      "borderColor": "#00000000"
+    },
+    {
+      "id": "sen-sprache-unbekannt",
+      "groupId": "sprache",
+      "type": "filter",
+      "name": "SPRACHE ?",
+      "pattern": "(?s)\\u2060\\u200d\\u200c\\u200b",
+      "imageURL": "https://raw.githubusercontent.com/DEIN-GITHUB-NAME/nuvio-badges/main/icons/sprache-unbekannt.png?v=1",
+      "isEnabled": true,
+      "tagColor": "#00000000",
+      "tagStyle": "filled",
+      "textColor": "#FFFFFFFF",
+      "borderColor": "#00000000"
+    },
+    {
+      "id": "sen-andere-sprache",
+      "groupId": "sprache",
+      "type": "filter",
+      "name": "ANDERE SPRACHE",
+      "pattern": "(?s)\\u2060\\u200d\\u200c\\u200c",
+      "imageURL": "https://raw.githubusercontent.com/DEIN-GITHUB-NAME/nuvio-badges/main/icons/andere-sprache.png?v=1",
+      "isEnabled": true,
+      "tagColor": "#00000000",
+      "tagStyle": "filled",
+      "textColor": "#FFFFFFFF",
+      "borderColor": "#00000000"
+    },
+    {
+      "id": "sen-4k",
+      "groupId": "bild",
+      "type": "filter",
+      "name": "4K",
+      "pattern": "(?s)\\u2060\\u200b\\u200b\\u200b",
+      "imageURL": "https://raw.githubusercontent.com/DEIN-GITHUB-NAME/nuvio-badges/main/icons/4k.png?v=1",
+      "isEnabled": true,
+      "tagColor": "#00000000",
+      "tagStyle": "filled",
+      "textColor": "#FFFFFFFF",
+      "borderColor": "#00000000"
+    },
+    {
+      "id": "sen-2k",
+      "groupId": "bild",
+      "type": "filter",
+      "name": "2K",
+      "pattern": "(?s)\\u2060\\u200b\\u200b\\u200c",
+      "imageURL": "https://raw.githubusercontent.com/DEIN-GITHUB-NAME/nuvio-badges/main/icons/2k.png?v=1",
+      "isEnabled": true,
+      "tagColor": "#00000000",
+      "tagStyle": "filled",
+      "textColor": "#FFFFFFFF",
+      "borderColor": "#00000000"
+    },
+    {
+      "id": "sen-full-hd",
+      "groupId": "bild",
+      "type": "filter",
+      "name": "FULL HD",
+      "pattern": "(?s)\\u2060\\u200b\\u200b\\u200d",
+      "imageURL": "https://raw.githubusercontent.com/DEIN-GITHUB-NAME/nuvio-badges/main/icons/full-hd.png?v=1",
+      "isEnabled": true,
+      "tagColor": "#00000000",
+      "tagStyle": "filled",
+      "textColor": "#FFFFFFFF",
+      "borderColor": "#00000000"
+    },
+    {
+      "id": "sen-hd",
+      "groupId": "bild",
+      "type": "filter",
+      "name": "HD",
+      "pattern": "(?s)\\u2060\\u200b\\u200c\\u200b",
+      "imageURL": "https://raw.githubusercontent.com/DEIN-GITHUB-NAME/nuvio-badges/main/icons/hd.png?v=1",
+      "isEnabled": true,
+      "tagColor": "#00000000",
+      "tagStyle": "filled",
+      "textColor": "#FFFFFFFF",
+      "borderColor": "#00000000"
+    },
+    {
+      "id": "sen-bild-niedrig",
+      "groupId": "bild",
+      "type": "filter",
+      "name": "BILD NIEDRIG",
+      "pattern": "(?s)\\u2060\\u200b\\u200c\\u200c",
+      "imageURL": "https://raw.githubusercontent.com/DEIN-GITHUB-NAME/nuvio-badges/main/icons/bild-niedrig.png?v=1",
+      "isEnabled": true,
+      "tagColor": "#00000000",
+      "tagStyle": "filled",
+      "textColor": "#FFFFFFFF",
+      "borderColor": "#00000000"
+    },
+    {
+      "id": "sen-kino-mitschnitt",
+      "groupId": "quelle",
+      "type": "filter",
+      "name": "KINO-MITSCHNITT",
+      "pattern": "(?s)\\u2060\\u200c\\u200b\\u200b",
+      "imageURL": "https://raw.githubusercontent.com/DEIN-GITHUB-NAME/nuvio-badges/main/icons/kino-mitschnitt.png?v=1",
+      "isEnabled": true,
+      "tagColor": "#00000000",
+      "tagStyle": "filled",
+      "textColor": "#FFFFFFFF",
+      "borderColor": "#00000000"
+    },
+    {
+      "id": "sen-blu-ray",
+      "groupId": "quelle",
+      "type": "filter",
+      "name": "BLU-RAY",
+      "pattern": "(?s)\\u2060\\u200c\\u200b\\u200c",
+      "imageURL": "https://raw.githubusercontent.com/DEIN-GITHUB-NAME/nuvio-badges/main/icons/blu-ray.png?v=1",
+      "isEnabled": true,
+      "tagColor": "#00000000",
+      "tagStyle": "filled",
+      "textColor": "#FFFFFFFF",
+      "borderColor": "#00000000"
+    },
+    {
+      "id": "sen-streaming",
+      "groupId": "quelle",
+      "type": "filter",
+      "name": "STREAMING",
+      "pattern": "(?s)\\u2060\\u200c\\u200b\\u200d",
+      "imageURL": "https://raw.githubusercontent.com/DEIN-GITHUB-NAME/nuvio-badges/main/icons/streaming.png?v=1",
+      "isEnabled": true,
+      "tagColor": "#00000000",
+      "tagStyle": "filled",
+      "textColor": "#FFFFFFFF",
+      "borderColor": "#00000000"
+    },
+    {
+      "id": "sen-dvd",
+      "groupId": "quelle",
+      "type": "filter",
+      "name": "DVD",
+      "pattern": "(?s)\\u2060\\u200c\\u200c\\u200b",
+      "imageURL": "https://raw.githubusercontent.com/DEIN-GITHUB-NAME/nuvio-badges/main/icons/dvd.png?v=1",
+      "isEnabled": true,
+      "tagColor": "#00000000",
+      "tagStyle": "filled",
+      "textColor": "#FFFFFFFF",
+      "borderColor": "#00000000"
+    },
+    {
+      "id": "sen-tv",
+      "groupId": "quelle",
+      "type": "filter",
+      "name": "TV",
+      "pattern": "(?s)\\u2060\\u200c\\u200c\\u200c",
+      "imageURL": "https://raw.githubusercontent.com/DEIN-GITHUB-NAME/nuvio-badges/main/icons/tv.png?v=1",
+      "isEnabled": true,
+      "tagColor": "#00000000",
+      "tagStyle": "filled",
+      "textColor": "#FFFFFFFF",
+      "borderColor": "#00000000"
+    },
+    {
+      "id": "sen-ganze-staffel",
+      "groupId": "staffel",
+      "type": "filter",
+      "name": "GANZE STAFFEL",
+      "pattern": "(?s)\\u2060\\u200d\\u200c\\u200d",
+      "imageURL": "https://raw.githubusercontent.com/DEIN-GITHUB-NAME/nuvio-badges/main/icons/ganze-staffel.png?v=1",
+      "isEnabled": true,
+      "tagColor": "#00000000",
+      "tagStyle": "filled",
+      "textColor": "#FFFFFFFF",
+      "borderColor": "#00000000"
+    }
+  ]
+}
