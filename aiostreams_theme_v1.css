@@ -1,7 +1,7 @@
 /* ==========================================================================
-   AIOStreams — Modern Senior-Friendly 10-Foot UI (60+ Edition) v1.1
+   AIOStreams — Modern Senior-Friendly 10-Foot UI (60+ Edition) v1.2
    Kompatibel mit: Web-App, Desktop, Android TV, LG webOS, Samsung Tizen
-   Fixes v1.1: Row-Nav-Pfeile sauber getrennt, Hero nicht mehr seitlich beschnitten
+   Fixes v1.2: Ansichtsformate (Poster / Quadrat / Rechteck) bleiben unangetastet
    ========================================================================== */
 
 :root {
@@ -20,9 +20,9 @@
   --a60-text-secondary: #cdd6e4;
 
   /* --- Layout-Proportionen (Hero + mind. 2 Reihen in 100vh) --- */
-  --a60-hero-height: clamp(250px, 34vh, 380px);
-  --a60-poster-height: clamp(140px, 18.5vh, 230px);
-  --a60-wide-height: clamp(106px, 14vh, 170px);
+  --a60-hero-height: clamp(245px, 33vh, 375px);
+  --a60-card-target-height: clamp(140px, 18.5vh, 215px);
+  --a60-wide-target-height: clamp(106px, 14vh, 165px);
   --a60-row-gap: clamp(10px, 1.5vh, 20px);
   --a60-radius: 12px;
   --a60-transition: 180ms ease-out;
@@ -84,15 +84,14 @@ html {
 
 [data-ui="hero"] {
   height: var(--a60-hero-height) !important;
-  min-height: 250px !important;
-  max-height: 390px !important;
+  min-height: 245px !important;
+  max-height: 385px !important;
   width: 100%;
   box-sizing: border-box;
   margin-bottom: 6px !important;
   border-bottom: 1px solid var(--a60-border-subtle);
 }
 
-/* Backdrop-Ebenen nur innerhalb des Hero vollflächig ausrichten */
 [data-ui="hero"] [data-ui="hero-backdrops"],
 [data-ui="hero"] [data-ui="backdrop-frame"] {
   width: 100% !important;
@@ -107,7 +106,6 @@ html {
   object-position: center 22% !important;
 }
 
-/* Kräftiger Schutzverlauf für maximale Schrift-Lesbarkeit */
 [data-ui="hero-shade"][data-name="side"] {
   background: linear-gradient(
     90deg,
@@ -220,7 +218,7 @@ html {
 }
 
 /* ==========================================================================
-   4. HOME-REIHEN & REIHEN-NAVIGATION (Pfeile sauber nebeneinander)
+   4. HOME-REIHEN & REIHEN-NAVIGATION
    ========================================================================== */
 
 [data-ui="home-rows"],
@@ -260,7 +258,23 @@ html {
   padding-block: 6px 8px;
 }
 
-/* Container für Links-/Rechts-Pfeile: nicht stauchen, sauber mit Abstand */
+/* Proportionale Slot-Größe je nach eingestelltem Format (ohne Seitenverhältnis zu ändern) */
+[data-ui="home-rows"] [data-ui="media-row"][data-shape="poster"] [data-ui="media-row-item"]:not([data-open]):not([data-opening]),
+[data-ui="hero-rows"] [data-ui="media-row"][data-shape="poster"] [data-ui="media-row-item"]:not([data-open]):not([data-opening]) {
+  flex-basis: calc(var(--a60-card-target-height) * 0.67);
+}
+
+[data-ui="home-rows"] [data-ui="media-row"][data-shape="square"] [data-ui="media-row-item"]:not([data-open]):not([data-opening]),
+[data-ui="hero-rows"] [data-ui="media-row"][data-shape="square"] [data-ui="media-row-item"]:not([data-open]):not([data-opening]) {
+  flex-basis: var(--a60-card-target-height);
+}
+
+[data-ui="home-rows"] [data-ui="media-row"][data-shape="wide"] [data-ui="media-row-item"]:not([data-open]):not([data-opening]),
+[data-ui="hero-rows"] [data-ui="media-row"][data-shape="wide"] [data-ui="media-row-item"]:not([data-open]):not([data-opening]) {
+  flex-basis: calc(var(--a60-wide-target-height) * 1.78);
+}
+
+/* Container für Links-/Rechts-Pfeile sauber mit Abstand */
 [data-ui="media-row-nav"]:not(button) {
   display: inline-flex !important;
   align-items: center !important;
@@ -272,7 +286,6 @@ html {
   border-radius: 0 !important;
 }
 
-/* Die eigentlichen Scroll-Pfeil-Buttons (greift sowohl im Wrapper als auch direkt) */
 [data-ui="media-row-nav"] button,
 button[data-ui="media-row-nav"] {
   width: 40px !important;
@@ -302,30 +315,8 @@ button[data-ui="media-row-nav"]:focus-visible {
 }
 
 /* ==========================================================================
-   5. KACHELN (Poster- & Querformat-Karten / Weiterschauen)
+   5. KACHELN (Optik, Fokus & Lesbarkeit – ohne Formate zu überschreiben)
    ========================================================================== */
-
-[data-ui="home-rows"] [data-ui="poster-card"],
-[data-ui="hero-rows"] [data-ui="poster-card"] {
-  width: calc(var(--a60-poster-height) * 0.68) !important;
-}
-
-[data-ui="home-rows"] [data-ui="poster-card-image"],
-[data-ui="hero-rows"] [data-ui="poster-card-image"] {
-  height: var(--a60-poster-height) !important;
-  aspect-ratio: 2 / 3;
-}
-
-[data-ui="home-rows"] [data-ui="wide-card"],
-[data-ui="hero-rows"] [data-ui="wide-card"] {
-  width: calc(var(--a60-wide-height) * 1.78) !important;
-}
-
-[data-ui="home-rows"] [data-ui="wide-card-image"],
-[data-ui="hero-rows"] [data-ui="wide-card-image"] {
-  height: var(--a60-wide-height) !important;
-  aspect-ratio: 16 / 9;
-}
 
 [data-ui="poster-card"],
 [data-ui="wide-card"] {
@@ -343,9 +334,6 @@ button[data-ui="media-row-nav"]:focus-visible {
 }
 
 [data-ui="artwork"] {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
   transition: transform var(--a60-transition);
 }
 
@@ -373,8 +361,8 @@ button[data-ui="media-row-nav"]:focus-visible {
   box-shadow: 0 0 0 4px var(--a60-focus-glow), 0 12px 26px rgba(0, 0, 0, 0.72) !important;
 }
 
-[data-ui="poster-card"]:hover [data-ui="artwork"],
-[data-ui="wide-card"]:hover [data-ui="artwork"] {
+[data-ui="poster-card"]:is(:hover, :focus, :focus-visible) [data-ui="artwork"],
+[data-ui="wide-card"]:is(:hover, :focus, :focus-visible) [data-ui="artwork"] {
   transform: scale(1.02) !important;
 }
 
@@ -530,9 +518,9 @@ button[data-ui="media-row-nav"]:focus-visible {
    ========================================================================== */
 
 html[data-tv] {
-  --a60-hero-height: clamp(235px, 32vh, 360px);
-  --a60-poster-height: clamp(145px, 19vh, 225px);
-  --a60-wide-height: clamp(108px, 14.2vh, 168px);
+  --a60-hero-height: clamp(230px, 31vh, 355px);
+  --a60-card-target-height: clamp(145px, 19vh, 220px);
+  --a60-wide-target-height: clamp(108px, 14.2vh, 165px);
 }
 
 html[data-tv] :focus,
