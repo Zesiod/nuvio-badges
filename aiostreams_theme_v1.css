@@ -1,0 +1,553 @@
+/* ==========================================================================
+   AIOStreams — Modern Senior-Friendly 10-Foot UI (60+ Edition) v1.1
+   Kompatibel mit: Web-App, Desktop, Android TV, LG webOS, Samsung Tizen
+   Fixes v1.1: Row-Nav-Pfeile sauber getrennt, Hero nicht mehr seitlich beschnitten
+   ========================================================================== */
+
+:root {
+  /* --- Farb- & Kontrast-Tokens --- */
+  --a60-accent: #f5b700;
+  --a60-accent-hover: #ffd147;
+  --a60-accent-ink: #0b0e14;
+  --a60-focus-ring: #ffd147;
+  --a60-focus-glow: rgba(245, 183, 0, 0.32);
+
+  --a60-surface: #151a23;
+  --a60-surface-elevated: #1e2532;
+  --a60-border-subtle: rgba(255, 255, 255, 0.14);
+
+  --a60-text-primary: #f5f7fa;
+  --a60-text-secondary: #cdd6e4;
+
+  /* --- Layout-Proportionen (Hero + mind. 2 Reihen in 100vh) --- */
+  --a60-hero-height: clamp(250px, 34vh, 380px);
+  --a60-poster-height: clamp(140px, 18.5vh, 230px);
+  --a60-wide-height: clamp(106px, 14vh, 170px);
+  --a60-row-gap: clamp(10px, 1.5vh, 20px);
+  --a60-radius: 12px;
+  --a60-transition: 180ms ease-out;
+}
+
+/* ==========================================================================
+   1. GRUNDSCHRIFT & LESBARKEIT
+   ========================================================================== */
+
+html {
+  font-family: "Inter", "Segoe UI", "Roboto", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 3.5px solid var(--a60-focus-ring) !important;
+  outline-offset: 4px !important;
+}
+
+/* ==========================================================================
+   2. NAVIGATION (Top-Tabs, Sidebar & TV-Rail)
+   ========================================================================== */
+
+[data-ui="top-tabs"],
+[data-ui="tv-rail"] {
+  background: rgba(14, 18, 26, 0.88);
+  backdrop-filter: blur(12px);
+}
+
+[data-ui="nav-item"] {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--a60-text-secondary);
+  border-radius: 999px;
+  padding: 8px 16px;
+  transition: background-color var(--a60-transition), color var(--a60-transition), transform var(--a60-transition);
+}
+
+[data-ui="nav-item"][aria-current="page"],
+[data-ui="nav-item"][aria-current="true"] {
+  background-color: var(--a60-surface-elevated);
+  color: var(--a60-text-primary);
+  box-shadow: inset 0 -3px 0 var(--a60-accent);
+}
+
+[data-ui="nav-item"]:hover,
+[data-ui="nav-item"]:focus,
+[data-ui="nav-item"]:focus-visible {
+  background-color: var(--a60-accent);
+  color: var(--a60-accent-ink);
+  transform: scale(1.03);
+}
+
+/* ==========================================================================
+   3. HERO-KARUSSELL (Kompakt, vollflächig & ohne seitlichen Beschnitt)
+   ========================================================================== */
+
+[data-ui="hero"] {
+  height: var(--a60-hero-height) !important;
+  min-height: 250px !important;
+  max-height: 390px !important;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 6px !important;
+  border-bottom: 1px solid var(--a60-border-subtle);
+}
+
+/* Backdrop-Ebenen nur innerhalb des Hero vollflächig ausrichten */
+[data-ui="hero"] [data-ui="hero-backdrops"],
+[data-ui="hero"] [data-ui="backdrop-frame"] {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+}
+
+[data-ui="hero"] [data-ui="hero-backdrop"] {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 22% !important;
+}
+
+/* Kräftiger Schutzverlauf für maximale Schrift-Lesbarkeit */
+[data-ui="hero-shade"][data-name="side"] {
+  background: linear-gradient(
+    90deg,
+    rgba(11, 14, 20, 0.94) 0%,
+    rgba(11, 14, 20, 0.78) 42%,
+    rgba(11, 14, 20, 0.18) 100%
+  ) !important;
+}
+
+[data-ui="hero-shade"][data-name="bottom"] {
+  background: linear-gradient(
+    0deg,
+    rgba(11, 14, 20, 0.96) 0%,
+    rgba(11, 14, 20, 0.45) 48%,
+    rgba(11, 14, 20, 0) 100%
+  ) !important;
+}
+
+[data-ui="hero-content"] {
+  box-sizing: border-box;
+  padding-top: clamp(14px, 2vh, 28px) !important;
+  padding-bottom: clamp(14px, 2vh, 24px) !important;
+  max-width: min(720px, 85%);
+  gap: 8px;
+}
+
+[data-ui="hero-logo"] {
+  max-height: clamp(44px, 7.5vh, 84px) !important;
+  max-width: 100%;
+  width: auto !important;
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.85));
+}
+
+[data-ui="hero-title"] {
+  font-size: clamp(1.55rem, 2.7vh, 2.35rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
+  color: var(--a60-text-primary) !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+[data-ui="hero-meta"] {
+  font-size: clamp(0.95rem, 1.45vh, 1.12rem) !important;
+  font-weight: 600;
+  color: var(--a60-text-secondary) !important;
+  gap: 8px;
+}
+
+[data-ui="hero-overview"] {
+  font-size: clamp(0.98rem, 1.5vh, 1.14rem) !important;
+  line-height: 1.42 !important;
+  color: #e6ecf5 !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+}
+
+[data-ui="hero-actions"] {
+  margin-top: 8px;
+  gap: 12px;
+}
+
+[data-ui="hero-action"] {
+  min-height: 44px;
+  padding: 0 22px !important;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  border-radius: 10px !important;
+  transition: transform var(--a60-transition), box-shadow var(--a60-transition), background-color var(--a60-transition);
+}
+
+[data-ui="hero-action"][data-name="play"] {
+  background-color: var(--a60-accent) !important;
+  color: var(--a60-accent-ink) !important;
+  border: 2px solid transparent;
+}
+
+[data-ui="hero-action"][data-name="info"] {
+  background-color: rgba(30, 37, 50, 0.92) !important;
+  color: var(--a60-text-primary) !important;
+  border: 2px solid rgba(255, 255, 255, 0.35) !important;
+}
+
+[data-ui="hero-action"]:hover,
+[data-ui="hero-action"]:focus,
+[data-ui="hero-action"]:focus-visible {
+  transform: scale(1.05);
+  box-shadow: 0 0 0 4px var(--a60-focus-glow), 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+[data-ui="hero-dots"] {
+  bottom: 12px !important;
+  gap: 10px;
+}
+
+[data-ui="hero-dot"] {
+  width: 11px !important;
+  height: 11px !important;
+  opacity: 0.55;
+  transition: transform var(--a60-transition), opacity var(--a60-transition);
+}
+
+[data-ui="hero-dot"][data-current] {
+  width: 28px !important;
+  border-radius: 999px !important;
+  background-color: var(--a60-accent) !important;
+  opacity: 1;
+}
+
+/* ==========================================================================
+   4. HOME-REIHEN & REIHEN-NAVIGATION (Pfeile sauber nebeneinander)
+   ========================================================================== */
+
+[data-ui="home-rows"],
+[data-ui="hero-rows"] {
+  margin-top: 0 !important;
+  padding-top: 8px !important;
+  display: flex;
+  flex-direction: column;
+  gap: var(--a60-row-gap) !important;
+}
+
+[data-ui="media-row"] {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-block: 4px 8px !important;
+}
+
+[data-ui="media-row-title"] {
+  font-size: clamp(1.12rem, 1.85vh, 1.42rem) !important;
+  font-weight: 700 !important;
+  color: var(--a60-text-primary) !important;
+  letter-spacing: 0.01em;
+  border-left: 4px solid var(--a60-accent);
+  padding-left: 12px;
+  margin-bottom: 8px !important;
+  line-height: 1.2;
+}
+
+[data-ui="media-row-title"] a > span {
+  font-size: 0.85em;
+  color: var(--a60-text-secondary);
+  font-weight: 500;
+  margin-left: 8px;
+}
+
+[data-ui="media-row-item"] {
+  padding-block: 6px 8px;
+}
+
+/* Container für Links-/Rechts-Pfeile: nicht stauchen, sauber mit Abstand */
+[data-ui="media-row-nav"]:not(button) {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: auto !important;
+  height: auto !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+/* Die eigentlichen Scroll-Pfeil-Buttons (greift sowohl im Wrapper als auch direkt) */
+[data-ui="media-row-nav"] button,
+button[data-ui="media-row-nav"] {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  flex-shrink: 0;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(15, 20, 29, 0.92) !important;
+  border: 2px solid rgba(255, 255, 255, 0.35) !important;
+  color: var(--a60-text-primary) !important;
+  transition: background-color var(--a60-transition), color var(--a60-transition), border-color var(--a60-transition), transform var(--a60-transition);
+}
+
+[data-ui="media-row-nav"] button:hover,
+[data-ui="media-row-nav"] button:focus-visible,
+button[data-ui="media-row-nav"]:hover,
+button[data-ui="media-row-nav"]:focus-visible {
+  background: var(--a60-accent) !important;
+  color: var(--a60-accent-ink) !important;
+  border-color: var(--a60-accent) !important;
+  transform: scale(1.06);
+}
+
+/* ==========================================================================
+   5. KACHELN (Poster- & Querformat-Karten / Weiterschauen)
+   ========================================================================== */
+
+[data-ui="home-rows"] [data-ui="poster-card"],
+[data-ui="hero-rows"] [data-ui="poster-card"] {
+  width: calc(var(--a60-poster-height) * 0.68) !important;
+}
+
+[data-ui="home-rows"] [data-ui="poster-card-image"],
+[data-ui="hero-rows"] [data-ui="poster-card-image"] {
+  height: var(--a60-poster-height) !important;
+  aspect-ratio: 2 / 3;
+}
+
+[data-ui="home-rows"] [data-ui="wide-card"],
+[data-ui="hero-rows"] [data-ui="wide-card"] {
+  width: calc(var(--a60-wide-height) * 1.78) !important;
+}
+
+[data-ui="home-rows"] [data-ui="wide-card-image"],
+[data-ui="hero-rows"] [data-ui="wide-card-image"] {
+  height: var(--a60-wide-height) !important;
+  aspect-ratio: 16 / 9;
+}
+
+[data-ui="poster-card"],
+[data-ui="wide-card"] {
+  border-radius: var(--a60-radius) !important;
+  transition: transform var(--a60-transition), box-shadow var(--a60-transition);
+}
+
+[data-ui="poster-card-image"],
+[data-ui="wide-card-image"] {
+  border-radius: var(--a60-radius) !important;
+  overflow: hidden;
+  border: 2px solid var(--a60-border-subtle);
+  background-color: var(--a60-surface);
+  transition: border-color var(--a60-transition), box-shadow var(--a60-transition);
+}
+
+[data-ui="artwork"] {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--a60-transition);
+}
+
+[data-ui="poster-card"]:hover,
+[data-ui="poster-card"]:focus,
+[data-ui="poster-card"]:focus-visible,
+[data-ui="poster-card"]:focus-within,
+[data-ui="wide-card"]:hover,
+[data-ui="wide-card"]:focus,
+[data-ui="wide-card"]:focus-visible,
+[data-ui="wide-card"]:focus-within {
+  transform: scale(1.04) !important;
+  z-index: 15;
+}
+
+[data-ui="poster-card"]:hover [data-ui="poster-card-image"],
+[data-ui="poster-card"]:focus [data-ui="poster-card-image"],
+[data-ui="poster-card"]:focus-visible [data-ui="poster-card-image"],
+[data-ui="poster-card"]:focus-within [data-ui="poster-card-image"],
+[data-ui="wide-card"]:hover [data-ui="wide-card-image"],
+[data-ui="wide-card"]:focus [data-ui="wide-card-image"],
+[data-ui="wide-card"]:focus-visible [data-ui="wide-card-image"],
+[data-ui="wide-card"]:focus-within [data-ui="wide-card-image"] {
+  border-color: var(--a60-focus-ring) !important;
+  box-shadow: 0 0 0 4px var(--a60-focus-glow), 0 12px 26px rgba(0, 0, 0, 0.72) !important;
+}
+
+[data-ui="poster-card"]:hover [data-ui="artwork"],
+[data-ui="wide-card"]:hover [data-ui="artwork"] {
+  transform: scale(1.02) !important;
+}
+
+[data-ui="poster-card-text"],
+[data-ui="wide-card-text"] {
+  padding-top: 6px !important;
+}
+
+[data-ui="poster-card-title"],
+[data-ui="wide-card-title"] {
+  font-size: clamp(0.92rem, 1.38vh, 1.08rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  color: var(--a60-text-primary) !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+[data-ui="poster-card-subtitle"],
+[data-ui="wide-card-subtitle"],
+[data-ui="wide-card-meta"] {
+  font-size: clamp(0.82rem, 1.2vh, 0.94rem) !important;
+  font-weight: 500 !important;
+  color: var(--a60-text-secondary) !important;
+  margin-top: 2px;
+}
+
+[data-ui="progress-bar"] {
+  height: 7px !important;
+  background-color: rgba(10, 13, 18, 0.78) !important;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+[data-ui="progress-bar-fill"] {
+  background-color: var(--a60-accent) !important;
+}
+
+/* ==========================================================================
+   6. DETAILSEITEN & EPISODEN
+   ========================================================================== */
+
+[data-ui="item-title"] {
+  font-size: clamp(1.9rem, 3.4vh, 2.8rem) !important;
+  font-weight: 700 !important;
+  color: var(--a60-text-primary) !important;
+  line-height: 1.15;
+}
+
+[data-ui="item-meta"] {
+  font-size: 1.08rem !important;
+  font-weight: 600 !important;
+  color: var(--a60-text-secondary) !important;
+}
+
+[data-ui="overview-text"] {
+  font-size: 1.12rem !important;
+  line-height: 1.55 !important;
+  color: #e9eff7 !important;
+  max-width: 66ch;
+}
+
+[data-ui="item-action"] {
+  min-height: 48px;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  border-radius: 10px !important;
+  padding-inline: 20px !important;
+}
+
+[data-ui="item-action"][data-name="play"] {
+  background-color: var(--a60-accent) !important;
+  color: var(--a60-accent-ink) !important;
+}
+
+[data-ui="episode-title"] {
+  font-size: 1.08rem !important;
+  font-weight: 700 !important;
+  color: var(--a60-text-primary) !important;
+}
+
+[data-ui="episode-synopsis"] {
+  font-size: 0.98rem !important;
+  line-height: 1.45 !important;
+  color: var(--a60-text-secondary) !important;
+}
+
+[data-ui="episode-card"]:focus-visible,
+[data-ui="episode-list-item"]:focus-visible {
+  background-color: var(--a60-surface-elevated) !important;
+  border-radius: var(--a60-radius);
+}
+
+/* ==========================================================================
+   7. VIDEO-PLAYER
+   ========================================================================== */
+
+[data-ui="player-title"] {
+  font-size: 1.35rem !important;
+  font-weight: 700 !important;
+  color: var(--a60-text-primary) !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+[data-ui="player-time"],
+[data-ui="player-clock"] {
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums;
+  color: var(--a60-text-primary) !important;
+}
+
+[data-ui="player-button"] {
+  min-width: 46px;
+  min-height: 46px;
+  border-radius: 10px;
+}
+
+[data-ui="player-button"]:focus-visible,
+[data-ui="player-button"]:hover {
+  background-color: var(--a60-accent) !important;
+  color: var(--a60-accent-ink) !important;
+}
+
+[data-ui="player-menu"] {
+  background-color: rgba(15, 20, 29, 0.96) !important;
+  border: 2px solid var(--a60-border-subtle) !important;
+  border-radius: 14px !important;
+}
+
+[data-ui="player-menu-item"] {
+  font-size: 1.08rem !important;
+  padding: 12px 16px !important;
+  color: var(--a60-text-primary) !important;
+}
+
+[data-ui="player-menu-item"][data-selected] {
+  background-color: rgba(245, 183, 0, 0.18) !important;
+  border-left: 4px solid var(--a60-accent);
+  font-weight: 700;
+}
+
+[data-ui="next-episode-card"] {
+  background-color: rgba(15, 20, 29, 0.96) !important;
+  border: 2px solid var(--a60-accent) !important;
+  border-radius: 14px !important;
+}
+
+/* ==========================================================================
+   8. TV-SPEZIFISCHE FEINABSTIMMUNG (Android TV, webOS, Tizen)
+   ========================================================================== */
+
+html[data-tv] {
+  --a60-hero-height: clamp(235px, 32vh, 360px);
+  --a60-poster-height: clamp(145px, 19vh, 225px);
+  --a60-wide-height: clamp(108px, 14.2vh, 168px);
+}
+
+html[data-tv] :focus,
+html[data-tv] :focus-visible {
+  outline: 4px solid var(--a60-focus-ring) !important;
+  outline-offset: 4px !important;
+}
+
+/* ==========================================================================
+   9. BARRIEREFREIHEIT: REDUZIERTE BEWEGUNG
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
