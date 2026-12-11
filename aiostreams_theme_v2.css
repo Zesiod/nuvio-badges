@@ -1,0 +1,555 @@
+/* ==========================================================================
+   AIOStreams — Modern Desktop Web Theme v1.0
+   Optimiert für: Web-App & Desktop-Browser (Maus & Tastatur)
+   Basis: Farbpalette aus v1.4, ruhige Sidebar, natives Hero-Karussell
+   ========================================================================== */
+
+:root {
+  /* --- Farb- & Oberflächen-Tokens --- */
+  --web-accent: #f5b700;
+  --web-accent-hover: #ffc929;
+  --web-accent-soft: rgba(245, 183, 0, 0.12);
+  --web-accent-ink: #0b0e14;
+  --web-focus-ring: rgba(245, 183, 0, 0.85);
+  --web-focus-glow: rgba(245, 183, 0, 0.22);
+
+  --web-surface: #141922;
+  --web-surface-elevated: #1c2330;
+  --web-surface-hover: rgba(255, 255, 255, 0.06);
+  --web-surface-active: rgba(255, 255, 255, 0.09);
+  --web-surface-input: #10151e;
+
+  --web-border-hairline: rgba(255, 255, 255, 0.07);
+  --web-border-subtle: rgba(255, 255, 255, 0.12);
+  --web-border-strong: rgba(255, 255, 255, 0.22);
+
+  --web-text-primary: #f2f5fa;
+  --web-text-secondary: #9aa7bc;
+  --web-text-muted: #76849b;
+
+  /* --- Einheitliche Web-Kartenbreiten (Startseite, Kollektionen, Entdecken) --- */
+  --web-poster-width: clamp(148px, 11.5vw, 178px);
+  --web-square-width: clamp(164px, 13vw, 198px);
+  --web-wide-width: clamp(248px, 19.5vw, 306px);
+
+  --web-radius-sm: 8px;
+  --web-radius-md: 10px;
+  --web-radius-lg: 14px;
+  --web-transition: 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* ==========================================================================
+   1. GRUNDSCHRIFT & TASTATUR-FOKUS
+   ========================================================================== */
+
+html {
+  font-family: "Inter", "Segoe UI", "Roboto", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 2px solid var(--web-focus-ring) !important;
+  outline-offset: 2px !important;
+}
+
+/* ==========================================================================
+   2. NAVIGATION (Zurückhaltende Web-Sidebar & Top-Tabs)
+   ========================================================================== */
+
+[data-ui="sidebar"] {
+  background: rgba(11, 14, 20, 0.62) !important;
+  backdrop-filter: blur(10px);
+  border-right: 1px solid var(--web-border-hairline);
+}
+
+[data-ui="top-tabs"] {
+  background: rgba(11, 14, 20, 0.72) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--web-border-hairline);
+}
+
+[data-ui="nav-item"],
+[data-ui="sidebar"] .UI-VerticalMenu__item {
+  font-size: 0.925rem;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  color: var(--web-text-secondary);
+  border-radius: var(--web-radius-sm);
+  padding: 8px 12px;
+  transition: background-color var(--web-transition), color var(--web-transition);
+}
+
+/* Ruhiger Hover ohne Gelb-Flut und ohne Zoom */
+[data-ui="nav-item"]:hover,
+[data-ui="sidebar"] .UI-VerticalMenu__item:hover {
+  background-color: var(--web-surface-hover);
+  color: var(--web-text-primary);
+}
+
+/* Aktiver Zustand in der linken Sidebar: feiner Akzent-Strich links */
+[data-ui="sidebar"] .UI-VerticalMenu__item[data-current="true"],
+[data-ui="sidebar"] [data-ui="nav-item"][aria-current="page"],
+[data-ui="sidebar"] [data-ui="nav-item"][aria-current="true"] {
+  background-color: var(--web-surface-active);
+  color: var(--web-text-primary);
+  font-weight: 600;
+  box-shadow: inset 2.5px 0 0 var(--web-accent);
+}
+
+/* Aktiver Zustand für horizontale Top-Tabs */
+[data-ui="top-tabs"] [data-ui="nav-item"][aria-current="page"],
+[data-ui="top-tabs"] [data-ui="nav-item"][aria-current="true"] {
+  background-color: var(--web-surface-active);
+  color: var(--web-text-primary);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--web-accent);
+}
+
+/* ==========================================================================
+   3. HERO-KARUSSELL (Standard-Größe & -Verhalten komplett unverändert)
+   Hinweis: Keine Größen-, Höhen-, Padding- oder Backdrop-Overrides.
+   Nur dezente Akzentfarbe für Play-Button & aktiven Indikatorpunkt.
+   ========================================================================== */
+
+[data-ui="hero-action"][data-name="play"] {
+  background-color: var(--web-accent) !important;
+  color: var(--web-accent-ink) !important;
+  transition: background-color var(--web-transition);
+}
+
+[data-ui="hero-action"][data-name="play"]:hover {
+  background-color: var(--web-accent-hover) !important;
+}
+
+[data-ui="hero-dot"][data-current] {
+  background-color: var(--web-accent) !important;
+}
+
+/* ==========================================================================
+   4. UMSCHALTER (FILME / SHOWS IN KOLLEKTIONEN, ENTDECKEN & SUCHE)
+   ========================================================================== */
+
+[data-ui="page-header"]:has([data-ui="pill-tabs"]),
+[data-ui="section"] :has(> [data-ui="pill-tabs"]) {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  gap: 10px 18px !important;
+}
+
+[data-ui="pill-tabs"] {
+  margin-left: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 4px !important;
+  background-color: rgba(20, 25, 34, 0.85) !important;
+  border: 1px solid var(--web-border-subtle) !important;
+  border-radius: var(--web-radius-md) !important;
+}
+
+[data-ui="pill-tab"] {
+  min-height: 34px !important;
+  padding: 6px 16px !important;
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+  border-radius: 7px !important;
+  color: var(--web-text-secondary) !important;
+  background-color: transparent !important;
+  transition: background-color var(--web-transition), color var(--web-transition);
+}
+
+[data-ui="pill-tab"]:hover {
+  color: var(--web-text-primary) !important;
+  background-color: var(--web-surface-hover) !important;
+}
+
+[data-ui="pill-tab"][data-selected],
+[data-ui="pill-tab"][aria-selected="true"],
+[data-ui="pill-tab"][aria-pressed="true"] {
+  background-color: var(--web-accent) !important;
+  color: var(--web-accent-ink) !important;
+}
+
+/* ==========================================================================
+   5. MEDIEN-REIHEN & RASTER (Konsistente Web-Proportionen)
+   ========================================================================== */
+
+[data-ui="media-row-title"],
+[data-ui="section-title"] {
+  font-size: 1.125rem !important;
+  font-weight: 700 !important;
+  color: var(--web-text-primary) !important;
+  letter-spacing: -0.01em;
+  border-left: 3px solid var(--web-accent);
+  padding-left: 10px;
+  line-height: 1.25;
+}
+
+[data-ui="media-row-title"] a > span {
+  font-size: 0.82em;
+  color: var(--web-text-muted);
+  font-weight: 500;
+  margin-left: 8px;
+}
+
+[data-ui="media-row-item"] {
+  padding-block: 6px 8px;
+}
+
+/* Einheitliche Slot-Breiten in Reihen */
+[data-ui="media-row"][data-shape="poster"]:not([data-row="cast"]):not([data-row="crew"]) [data-ui="media-row-item"]:not([data-open]):not([data-opening]) {
+  flex: 0 0 var(--web-poster-width) !important;
+  width: var(--web-poster-width) !important;
+  min-width: var(--web-poster-width) !important;
+}
+
+[data-ui="media-row"][data-shape="square"]:not([data-row="cast"]):not([data-row="crew"]) [data-ui="media-row-item"]:not([data-open]):not([data-opening]) {
+  flex: 0 0 var(--web-square-width) !important;
+  width: var(--web-square-width) !important;
+  min-width: var(--web-square-width) !important;
+}
+
+[data-ui="media-row"][data-shape="wide"]:not([data-row="cast"]):not([data-row="crew"]) [data-ui="media-row-item"]:not([data-open]):not([data-opening]) {
+  flex: 0 0 var(--web-wide-width) !important;
+  width: var(--web-wide-width) !important;
+  min-width: var(--web-wide-width) !important;
+}
+
+/* Identische Breiten im Raster (Kollektionen, Entdecken, Bibliothek, Suche) */
+[data-ui="card-grid"] {
+  gap: 20px 16px !important;
+  padding-top: 8px;
+  justify-content: start;
+}
+
+[data-ui="card-grid"][data-shape="poster"],
+[data-ui="card-grid"]:not([data-shape]) {
+  grid-template-columns: repeat(auto-fill, var(--web-poster-width)) !important;
+}
+
+[data-ui="card-grid"][data-shape="square"] {
+  grid-template-columns: repeat(auto-fill, var(--web-square-width)) !important;
+}
+
+[data-ui="card-grid"][data-shape="wide"] {
+  grid-template-columns: repeat(auto-fill, var(--web-wide-width)) !important;
+}
+
+[data-ui="media-row-item"]:not([data-open]):not([data-opening]) [data-ui="poster-card"],
+[data-ui="media-row-item"]:not([data-open]):not([data-opening]) [data-ui="wide-card"],
+[data-ui="card-grid"] [data-ui="poster-card"],
+[data-ui="card-grid"] [data-ui="wide-card"] {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Reihen-Navigationspfeile (kompakt für Maus) */
+[data-ui="media-row-nav"]:not(button) {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  width: auto !important;
+  height: auto !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+[data-ui="media-row-nav"] button,
+button[data-ui="media-row-nav"] {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  min-height: 32px !important;
+  flex-shrink: 0;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(20, 25, 34, 0.85) !important;
+  border: 1px solid var(--web-border-subtle) !important;
+  color: var(--web-text-secondary) !important;
+  transition: background-color var(--web-transition), color var(--web-transition), border-color var(--web-transition);
+}
+
+[data-ui="media-row-nav"] button:hover,
+[data-ui="media-row-nav"] button:focus-visible,
+button[data-ui="media-row-nav"]:hover,
+button[data-ui="media-row-nav"]:focus-visible {
+  background: var(--web-surface-elevated) !important;
+  color: var(--web-text-primary) !important;
+  border-color: var(--web-accent) !important;
+}
+
+/* ==========================================================================
+   6. SUCH-, ENTDECKEN- & KATALOGSEITEN
+   ========================================================================== */
+
+[data-ui="page-title"] {
+  font-size: 1.55rem !important;
+  font-weight: 700 !important;
+  color: var(--web-text-primary) !important;
+  letter-spacing: -0.015em;
+}
+
+[data-ui="page-header"] {
+  margin-bottom: 14px !important;
+  gap: 12px 16px;
+}
+
+.UI-Input__root,
+.UI-Select__root {
+  min-height: 38px !important;
+  font-size: 0.94rem !important;
+  font-weight: 500;
+  color: var(--web-text-primary) !important;
+  background-color: var(--web-surface-input) !important;
+  border: 1px solid var(--web-border-subtle) !important;
+  border-radius: var(--web-radius-sm) !important;
+  transition: border-color var(--web-transition), box-shadow var(--web-transition);
+}
+
+.UI-Input__root:hover,
+.UI-Select__root:hover {
+  border-color: var(--web-border-strong) !important;
+}
+
+[data-page="search"] .UI-Input__root,
+[data-page="search"] input[type="search"],
+[data-page="search"] input[type="text"] {
+  min-height: 44px !important;
+  font-size: 1rem !important;
+  font-weight: 500 !important;
+  padding-inline: 14px;
+}
+
+.UI-Input__root:focus-within,
+.UI-Select__root:focus-within,
+.UI-Select__root:focus-visible,
+[data-page="search"] input:focus-visible {
+  border-color: var(--web-focus-ring) !important;
+  box-shadow: 0 0 0 3px var(--web-focus-glow) !important;
+}
+
+/* ==========================================================================
+   7. KACHELN & PERSONEN-KARTEN (Subtiler Desktop-Hover)
+   ========================================================================== */
+
+[data-ui="poster-card"],
+[data-ui="wide-card"],
+[data-ui="person-card"] {
+  border-radius: var(--web-radius-md) !important;
+  transition: transform var(--web-transition);
+}
+
+[data-ui="poster-card-image"],
+[data-ui="wide-card-image"],
+[data-ui="person-card-image"] {
+  border-radius: var(--web-radius-md) !important;
+  overflow: hidden;
+  border: 1px solid var(--web-border-hairline);
+  background-color: var(--web-surface);
+  transition: border-color var(--web-transition), box-shadow var(--web-transition);
+}
+
+[data-ui="artwork"] {
+  transition: transform 240ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+[data-ui="poster-card"]:is(:hover, :focus-visible),
+[data-ui="wide-card"]:is(:hover, :focus-visible),
+[data-ui="person-card"]:is(:hover, :focus-visible) {
+  transform: translateY(-3px) !important;
+  z-index: 10;
+}
+
+[data-ui="poster-card"]:is(:hover, :focus-visible) [data-ui="poster-card-image"],
+[data-ui="wide-card"]:is(:hover, :focus-visible) [data-ui="wide-card-image"],
+[data-ui="person-card"]:is(:hover, :focus-visible) [data-ui="person-card-image"] {
+  border-color: rgba(245, 183, 0, 0.7) !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.48) !important;
+}
+
+[data-ui="poster-card"]:hover [data-ui="artwork"],
+[data-ui="wide-card"]:hover [data-ui="artwork"] {
+  transform: scale(1.03) !important;
+}
+
+[data-ui="poster-card-text"],
+[data-ui="wide-card-text"] {
+  padding-top: 6px !important;
+}
+
+[data-ui="poster-card-title"],
+[data-ui="wide-card-title"],
+[data-ui="person-card-name"] {
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  color: var(--web-text-primary) !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+[data-ui="poster-card-subtitle"],
+[data-ui="wide-card-subtitle"],
+[data-ui="wide-card-meta"],
+[data-ui="person-card-role"] {
+  font-size: 0.8rem !important;
+  font-weight: 400 !important;
+  color: var(--web-text-secondary) !important;
+  margin-top: 2px;
+}
+
+[data-ui="progress-bar"] {
+  height: 4px !important;
+  background-color: rgba(10, 13, 18, 0.72) !important;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+[data-ui="progress-bar-fill"] {
+  background-color: var(--web-accent) !important;
+}
+
+/* ==========================================================================
+   8. DETAILSEITEN, STAFFELN & EPISODEN
+   ========================================================================== */
+
+[data-ui="item-title"] {
+  font-size: clamp(1.6rem, 2.6vw, 2.35rem) !important;
+  font-weight: 700 !important;
+  color: var(--web-text-primary) !important;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+[data-ui="item-meta"] {
+  font-size: 0.94rem !important;
+  font-weight: 500 !important;
+  color: var(--web-text-secondary) !important;
+}
+
+[data-ui="overview-text"] {
+  font-size: 0.98rem !important;
+  line-height: 1.6 !important;
+  color: #dce4f0 !important;
+  max-width: 68ch;
+}
+
+[data-ui="item-action"] {
+  min-height: 40px;
+  font-size: 0.94rem !important;
+  font-weight: 600 !important;
+  border-radius: var(--web-radius-sm) !important;
+  padding-inline: 16px !important;
+  transition: background-color var(--web-transition), border-color var(--web-transition);
+}
+
+[data-ui="item-action"][data-name="play"] {
+  background-color: var(--web-accent) !important;
+  color: var(--web-accent-ink) !important;
+}
+
+[data-ui="item-action"][data-name="play"]:hover {
+  background-color: var(--web-accent-hover) !important;
+}
+
+[data-ui="season-pill"] {
+  min-height: 34px !important;
+  padding: 6px 14px !important;
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+  border-radius: var(--web-radius-sm) !important;
+  border: 1px solid var(--web-border-subtle) !important;
+  transition: background-color var(--web-transition), border-color var(--web-transition), color var(--web-transition);
+}
+
+[data-ui="season-pill"]:hover {
+  background-color: var(--web-surface-hover) !important;
+  border-color: var(--web-border-strong) !important;
+}
+
+[data-ui="season-pill"][data-selected] {
+  background-color: var(--web-accent) !important;
+  color: var(--web-accent-ink) !important;
+  border-color: var(--web-accent) !important;
+}
+
+[data-ui="episode-title"] {
+  font-size: 0.96rem !important;
+  font-weight: 600 !important;
+  color: var(--web-text-primary) !important;
+}
+
+[data-ui="episode-synopsis"] {
+  font-size: 0.875rem !important;
+  line-height: 1.5 !important;
+  color: var(--web-text-secondary) !important;
+}
+
+[data-ui="episode-card"][data-watched],
+[data-ui="episode-list-item"][data-watched] {
+  opacity: 0.68;
+}
+
+[data-ui="episode-card"]:is(:hover, :focus-visible),
+[data-ui="episode-list-item"]:is(:hover, :focus-visible) {
+  opacity: 1;
+  background-color: var(--web-surface-hover) !important;
+  border-radius: var(--web-radius-md);
+}
+
+/* ==========================================================================
+   9. STREAM- / VERSIONSAUSWAHL
+   ========================================================================== */
+
+dialog[data-name="versions"] {
+  border: 1px solid var(--web-border-strong) !important;
+  border-radius: var(--web-radius-lg) !important;
+}
+
+[data-ui="versions-quick-filter"] {
+  min-height: 32px !important;
+  padding: 5px 12px !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  border-radius: var(--web-radius-sm) !important;
+}
+
+[data-ui="versions-quick-filter"][aria-selected="true"] {
+  background-color: var(--web-accent) !important;
+  color: var(--web-accent-ink) !important;
+}
+
+[data-ui="version"] {
+  padding: 11px 14px !important;
+  border-radius: var(--web-radius-md) !important;
+  border: 1px solid var(--web-border-subtle) !important;
+  margin-bottom: 6px;
+  transition: border-color var(--web-transition), background-color var(--web-transition);
+}
+
+[data-ui="version"][data-cached] {
+  border-left: 3px solid var(--web-accent) !important;
+}
+
+[data-ui="version"]:is(:hover, :focus-visible) {
+  background-color: var(--web-surface-elevated) !important;
+  border-color: var(--web-border-strong) !important;
+}
+
+[data-ui="version-name"] {
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  color: var(--web-text-primary) !important;
+}
+
+[data-ui="version-description"] {
+  font-
