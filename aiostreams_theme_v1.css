@@ -1,7 +1,11 @@
 /* ==========================================================================
-   AIOStreams — Modern Senior-Friendly 10-Foot UI (60+ Edition) v1.2
+   AIOStreams — Modern Senior-Friendly 10-Foot UI (60+ Edition) v1.3
    Kompatibel mit: Web-App, Desktop, Android TV, LG webOS, Samsung Tizen
-   Fixes v1.2: Ansichtsformate (Poster / Quadrat / Rechteck) bleiben unangetastet
+   Neu in v1.3:
+   - Prominenter Filme/Shows-Umschalter (linksbündig als Segmented Control)
+   - Einheitliche Kartengrößen zwischen Startseite, Kollektionen & Entdecken
+   - Optimierte Such-, Entdeckungs-, Katalog- & Stream-Auswahlseiten
+   - Optionaler Block ganz unten zum Ausblenden überflüssiger Menüpunkte
    ========================================================================== */
 
 :root {
@@ -14,22 +18,29 @@
 
   --a60-surface: #151a23;
   --a60-surface-elevated: #1e2532;
-  --a60-border-subtle: rgba(255, 255, 255, 0.14);
+  --a60-surface-input: #111620;
+  --a60-border-subtle: rgba(255, 255, 255, 0.16);
+  --a60-border-strong: rgba(255, 255, 255, 0.32);
 
   --a60-text-primary: #f5f7fa;
   --a60-text-secondary: #cdd6e4;
 
-  /* --- Layout-Proportionen (Hero + mind. 2 Reihen in 100vh) --- */
+  /* --- Einheitliche Layout- & Karten-Proportionen (Startseite + Raster) --- */
   --a60-hero-height: clamp(245px, 33vh, 375px);
-  --a60-card-target-height: clamp(140px, 18.5vh, 215px);
-  --a60-wide-target-height: clamp(106px, 14vh, 165px);
+  --a60-card-target-height: clamp(144px, 18.8vh, 215px);
+  --a60-wide-target-height: clamp(108px, 14vh, 165px);
+
+  --a60-poster-width: calc(var(--a60-card-target-height) * 0.67);
+  --a60-square-width: var(--a60-card-target-height);
+  --a60-wide-width: calc(var(--a60-wide-target-height) * 1.78);
+
   --a60-row-gap: clamp(10px, 1.5vh, 20px);
   --a60-radius: 12px;
   --a60-transition: 180ms ease-out;
 }
 
 /* ==========================================================================
-   1. GRUNDSCHRIFT & LESBARKEIT
+   1. GRUNDSCHRIFT & GLOBALER FOKUS
    ========================================================================== */
 
 html {
@@ -48,23 +59,26 @@ html {
    ========================================================================== */
 
 [data-ui="top-tabs"],
-[data-ui="tv-rail"] {
-  background: rgba(14, 18, 26, 0.88);
+[data-ui="tv-rail"],
+[data-ui="sidebar"] {
+  background: rgba(14, 18, 26, 0.9);
   backdrop-filter: blur(12px);
 }
 
-[data-ui="nav-item"] {
+[data-ui="nav-item"],
+[data-ui="sidebar"] .UI-VerticalMenu__item {
   font-size: 1.05rem;
   font-weight: 600;
   letter-spacing: 0.01em;
   color: var(--a60-text-secondary);
-  border-radius: 999px;
-  padding: 8px 16px;
+  border-radius: 12px;
+  padding: 9px 16px;
   transition: background-color var(--a60-transition), color var(--a60-transition), transform var(--a60-transition);
 }
 
 [data-ui="nav-item"][aria-current="page"],
-[data-ui="nav-item"][aria-current="true"] {
+[data-ui="nav-item"][aria-current="true"],
+[data-ui="sidebar"] .UI-VerticalMenu__item[data-current="true"] {
   background-color: var(--a60-surface-elevated);
   color: var(--a60-text-primary);
   box-shadow: inset 0 -3px 0 var(--a60-accent);
@@ -72,7 +86,9 @@ html {
 
 [data-ui="nav-item"]:hover,
 [data-ui="nav-item"]:focus,
-[data-ui="nav-item"]:focus-visible {
+[data-ui="nav-item"]:focus-visible,
+[data-ui="sidebar"] .UI-VerticalMenu__item:hover,
+[data-ui="sidebar"] .UI-VerticalMenu__item:focus-visible {
   background-color: var(--a60-accent);
   color: var(--a60-accent-ink);
   transform: scale(1.03);
@@ -188,7 +204,7 @@ html {
 [data-ui="hero-action"][data-name="info"] {
   background-color: rgba(30, 37, 50, 0.92) !important;
   color: var(--a60-text-primary) !important;
-  border: 2px solid rgba(255, 255, 255, 0.35) !important;
+  border: 2px solid var(--a60-border-strong) !important;
 }
 
 [data-ui="hero-action"]:hover,
@@ -218,7 +234,65 @@ html {
 }
 
 /* ==========================================================================
-   4. HOME-REIHEN & REIHEN-NAVIGATION
+   4. UMSCHALTER (FILME / SHOWS IN KOLLEKTIONEN, ENTDECKEN & SUCHE)
+   ========================================================================== */
+
+/* Zieht den Umschalter aus der rechten Ecke direkt neben den Titel (linksbündig) */
+[data-ui="page-header"]:has([data-ui="pill-tabs"]),
+[data-ui="section"] :has(> [data-ui="pill-tabs"]) {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  gap: 12px 24px !important;
+}
+
+/* Klar gerahmter Kippschalter-Container ("Segmented Control") */
+[data-ui="pill-tabs"] {
+  margin-left: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 5px !important;
+  background-color: rgba(21, 26, 35, 0.94) !important;
+  border: 2px solid var(--a60-border-strong) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+[data-ui="pill-tab"] {
+  min-height: 44px !important;
+  padding: 8px 22px !important;
+  font-size: 1.08rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em;
+  border-radius: 10px !important;
+  color: var(--a60-text-secondary) !important;
+  background-color: transparent !important;
+  transition: background-color var(--a60-transition), color var(--a60-transition), transform var(--a60-transition), box-shadow var(--a60-transition);
+}
+
+[data-ui="pill-tab"]:hover {
+  color: var(--a60-text-primary) !important;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+[data-ui="pill-tab"][data-selected],
+[data-ui="pill-tab"][aria-selected="true"],
+[data-ui="pill-tab"][aria-pressed="true"] {
+  background-color: var(--a60-accent) !important;
+  color: var(--a60-accent-ink) !important;
+  box-shadow: 0 4px 14px rgba(245, 183, 0, 0.32) !important;
+}
+
+[data-ui="pill-tab"]:focus,
+[data-ui="pill-tab"]:focus-visible {
+  transform: scale(1.04);
+  box-shadow: 0 0 0 4px var(--a60-focus-glow) !important;
+}
+
+/* ==========================================================================
+   5. HOME-REIHEN, RASTER (KOLLEKTIONEN / ENTDECKEN) & EINHEITLICHE GRÖSSEN
    ========================================================================== */
 
 [data-ui="home-rows"],
@@ -236,14 +310,15 @@ html {
   padding-block: 4px 8px !important;
 }
 
-[data-ui="media-row-title"] {
-  font-size: clamp(1.12rem, 1.85vh, 1.42rem) !important;
+[data-ui="media-row-title"],
+[data-ui="section-title"] {
+  font-size: clamp(1.18rem, 1.95vh, 1.48rem) !important;
   font-weight: 700 !important;
   color: var(--a60-text-primary) !important;
   letter-spacing: 0.01em;
   border-left: 4px solid var(--a60-accent);
   padding-left: 12px;
-  margin-bottom: 8px !important;
+  margin-bottom: 10px !important;
   line-height: 1.2;
 }
 
@@ -258,23 +333,39 @@ html {
   padding-block: 6px 8px;
 }
 
-/* Proportionale Slot-Größe je nach eingestelltem Format (ohne Seitenverhältnis zu ändern) */
-[data-ui="home-rows"] [data-ui="media-row"][data-shape="poster"] [data-ui="media-row-item"]:not([data-open]):not([data-opening]),
-[data-ui="hero-rows"] [data-ui="media-row"][data-shape="poster"] [data-ui="media-row-item"]:not([data-open]):not([data-opening]) {
-  flex-basis: calc(var(--a60-card-target-height) * 0.67);
+/* Einheitliche Slot-Größen in Reihen (ohne Cast/Crew oder geöffnete Karten zu stören) */
+[data-ui="media-row"][data-shape="poster"]:not([data-row="cast"]):not([data-row="crew"]) [data-ui="media-row-item"]:not([data-open]):not([data-opening]) {
+  flex-basis: var(--a60-poster-width);
 }
 
-[data-ui="home-rows"] [data-ui="media-row"][data-shape="square"] [data-ui="media-row-item"]:not([data-open]):not([data-opening]),
-[data-ui="hero-rows"] [data-ui="media-row"][data-shape="square"] [data-ui="media-row-item"]:not([data-open]):not([data-opening]) {
-  flex-basis: var(--a60-card-target-height);
+[data-ui="media-row"][data-shape="square"]:not([data-row="cast"]):not([data-row="crew"]) [data-ui="media-row-item"]:not([data-open]):not([data-opening]) {
+  flex-basis: var(--a60-square-width);
 }
 
-[data-ui="home-rows"] [data-ui="media-row"][data-shape="wide"] [data-ui="media-row-item"]:not([data-open]):not([data-opening]),
-[data-ui="hero-rows"] [data-ui="media-row"][data-shape="wide"] [data-ui="media-row-item"]:not([data-open]):not([data-opening]) {
-  flex-basis: calc(var(--a60-wide-target-height) * 1.78);
+[data-ui="media-row"][data-shape="wide"]:not([data-row="cast"]):not([data-row="crew"]) [data-ui="media-row-item"]:not([data-open]):not([data-opening]) {
+  flex-basis: var(--a60-wide-width);
 }
 
-/* Container für Links-/Rechts-Pfeile sauber mit Abstand */
+/* Einheitliche Spaltenbreiten im Raster (Kollektionen, Entdecken, Bibliothek, Favoriten) */
+[data-ui="card-grid"] {
+  gap: 22px 16px !important;
+  padding-top: 8px;
+  justify-content: start;
+}
+
+[data-ui="card-grid"][data-shape="poster"] {
+  grid-template-columns: repeat(auto-fill, minmax(var(--a60-poster-width), calc(var(--a60-poster-width) * 1.12))) !important;
+}
+
+[data-ui="card-grid"][data-shape="square"] {
+  grid-template-columns: repeat(auto-fill, minmax(var(--a60-square-width), calc(var(--a60-square-width) * 1.12))) !important;
+}
+
+[data-ui="card-grid"][data-shape="wide"] {
+  grid-template-columns: repeat(auto-fill, minmax(var(--a60-wide-width), calc(var(--a60-wide-width) * 1.12))) !important;
+}
+
+/* Reihen-Navigationspfeile sauber nebeneinander */
 [data-ui="media-row-nav"]:not(button) {
   display: inline-flex !important;
   align-items: center !important;
@@ -299,7 +390,7 @@ button[data-ui="media-row-nav"] {
   align-items: center !important;
   justify-content: center !important;
   background: rgba(15, 20, 29, 0.92) !important;
-  border: 2px solid rgba(255, 255, 255, 0.35) !important;
+  border: 2px solid var(--a60-border-strong) !important;
   color: var(--a60-text-primary) !important;
   transition: background-color var(--a60-transition), color var(--a60-transition), border-color var(--a60-transition), transform var(--a60-transition);
 }
@@ -315,17 +406,71 @@ button[data-ui="media-row-nav"]:focus-visible {
 }
 
 /* ==========================================================================
-   5. KACHELN (Optik, Fokus & Lesbarkeit – ohne Formate zu überschreiben)
+   6. SUCH-, ENTDECKEN- & KATALOGSEITEN (Eingaben, Filter & Kopfzeilen)
+   ========================================================================== */
+
+[data-ui="page-title"] {
+  font-size: clamp(1.6rem, 2.8vh, 2.3rem) !important;
+  font-weight: 700 !important;
+  color: var(--a60-text-primary) !important;
+  letter-spacing: 0.01em;
+}
+
+[data-ui="page-header"] {
+  margin-bottom: 16px !important;
+  gap: 14px 20px;
+}
+
+/* Große, kontrastreiche Eingabefelder & Filter-Dropdowns */
+.UI-Input__root,
+.UI-Select__root {
+  min-height: 46px !important;
+  font-size: 1.06rem !important;
+  font-weight: 500;
+  color: var(--a60-text-primary) !important;
+  background-color: var(--a60-surface-input) !important;
+  border: 2px solid var(--a60-border-strong) !important;
+  border-radius: 12px !important;
+  transition: border-color var(--a60-transition), box-shadow var(--a60-transition);
+}
+
+/* Suchfeld auf der Suchseite extra markant */
+[data-page="search"] .UI-Input__root,
+[data-page="search"] input[type="search"],
+[data-page="search"] input[type="text"] {
+  min-height: 54px !important;
+  font-size: 1.2rem !important;
+  font-weight: 600 !important;
+  padding-inline: 16px;
+}
+
+.UI-Input__root:focus-within,
+.UI-Select__root:focus-within,
+.UI-Select__root:focus-visible,
+[data-page="search"] input:focus-visible {
+  border-color: var(--a60-focus-ring) !important;
+  box-shadow: 0 0 0 4px var(--a60-focus-glow) !important;
+}
+
+/* Schalter (Switches) klarer sichtbar */
+.UI-Switch__root {
+  transform: scale(1.12);
+}
+
+/* ==========================================================================
+   7. KACHELN & PERSONEN-KARTEN (Optik, Fokus & Lesbarkeit)
    ========================================================================== */
 
 [data-ui="poster-card"],
-[data-ui="wide-card"] {
+[data-ui="wide-card"],
+[data-ui="person-card"] {
   border-radius: var(--a60-radius) !important;
   transition: transform var(--a60-transition), box-shadow var(--a60-transition);
 }
 
 [data-ui="poster-card-image"],
-[data-ui="wide-card-image"] {
+[data-ui="wide-card-image"],
+[data-ui="person-card-image"] {
   border-radius: var(--a60-radius) !important;
   overflow: hidden;
   border: 2px solid var(--a60-border-subtle);
@@ -337,26 +482,16 @@ button[data-ui="media-row-nav"]:focus-visible {
   transition: transform var(--a60-transition);
 }
 
-[data-ui="poster-card"]:hover,
-[data-ui="poster-card"]:focus,
-[data-ui="poster-card"]:focus-visible,
-[data-ui="poster-card"]:focus-within,
-[data-ui="wide-card"]:hover,
-[data-ui="wide-card"]:focus,
-[data-ui="wide-card"]:focus-visible,
-[data-ui="wide-card"]:focus-within {
+[data-ui="poster-card"]:is(:hover, :focus, :focus-visible, :focus-within),
+[data-ui="wide-card"]:is(:hover, :focus, :focus-visible, :focus-within),
+[data-ui="person-card"]:is(:hover, :focus, :focus-visible, :focus-within) {
   transform: scale(1.04) !important;
   z-index: 15;
 }
 
-[data-ui="poster-card"]:hover [data-ui="poster-card-image"],
-[data-ui="poster-card"]:focus [data-ui="poster-card-image"],
-[data-ui="poster-card"]:focus-visible [data-ui="poster-card-image"],
-[data-ui="poster-card"]:focus-within [data-ui="poster-card-image"],
-[data-ui="wide-card"]:hover [data-ui="wide-card-image"],
-[data-ui="wide-card"]:focus [data-ui="wide-card-image"],
-[data-ui="wide-card"]:focus-visible [data-ui="wide-card-image"],
-[data-ui="wide-card"]:focus-within [data-ui="wide-card-image"] {
+[data-ui="poster-card"]:is(:hover, :focus, :focus-visible, :focus-within) [data-ui="poster-card-image"],
+[data-ui="wide-card"]:is(:hover, :focus, :focus-visible, :focus-within) [data-ui="wide-card-image"],
+[data-ui="person-card"]:is(:hover, :focus, :focus-visible, :focus-within) [data-ui="person-card-image"] {
   border-color: var(--a60-focus-ring) !important;
   box-shadow: 0 0 0 4px var(--a60-focus-glow), 0 12px 26px rgba(0, 0, 0, 0.72) !important;
 }
@@ -372,8 +507,9 @@ button[data-ui="media-row-nav"]:focus-visible {
 }
 
 [data-ui="poster-card-title"],
-[data-ui="wide-card-title"] {
-  font-size: clamp(0.92rem, 1.38vh, 1.08rem) !important;
+[data-ui="wide-card-title"],
+[data-ui="person-card-name"] {
+  font-size: clamp(0.94rem, 1.4vh, 1.08rem) !important;
   font-weight: 600 !important;
   line-height: 1.25 !important;
   color: var(--a60-text-primary) !important;
@@ -385,8 +521,9 @@ button[data-ui="media-row-nav"]:focus-visible {
 
 [data-ui="poster-card-subtitle"],
 [data-ui="wide-card-subtitle"],
-[data-ui="wide-card-meta"] {
-  font-size: clamp(0.82rem, 1.2vh, 0.94rem) !important;
+[data-ui="wide-card-meta"],
+[data-ui="person-card-role"] {
+  font-size: clamp(0.84rem, 1.22vh, 0.95rem) !important;
   font-weight: 500 !important;
   color: var(--a60-text-secondary) !important;
   margin-top: 2px;
@@ -404,7 +541,7 @@ button[data-ui="media-row-nav"]:focus-visible {
 }
 
 /* ==========================================================================
-   6. DETAILSEITEN & EPISODEN
+   8. DETAILSEITEN, STAFFELN, EPISODEN & KOLLEKTIONS-KOPF
    ========================================================================== */
 
 [data-ui="item-title"] {
@@ -440,6 +577,22 @@ button[data-ui="media-row-nav"]:focus-visible {
   color: var(--a60-accent-ink) !important;
 }
 
+/* Staffel-Auswahl genauso eindeutig wie Filme/Shows */
+[data-ui="season-pill"] {
+  min-height: 42px !important;
+  padding: 8px 18px !important;
+  font-size: 1.04rem !important;
+  font-weight: 700 !important;
+  border-radius: 10px !important;
+  border: 2px solid var(--a60-border-subtle) !important;
+}
+
+[data-ui="season-pill"][data-selected] {
+  background-color: var(--a60-accent) !important;
+  color: var(--a60-accent-ink) !important;
+  border-color: var(--a60-accent) !important;
+}
+
 [data-ui="episode-title"] {
   font-size: 1.08rem !important;
   font-weight: 700 !important;
@@ -452,14 +605,73 @@ button[data-ui="media-row-nav"]:focus-visible {
   color: var(--a60-text-secondary) !important;
 }
 
-[data-ui="episode-card"]:focus-visible,
-[data-ui="episode-list-item"]:focus-visible {
+/* Gesehene Folgen dezent absetzen, damit die nächste ungesehene sofort auffällt */
+[data-ui="episode-card"][data-watched],
+[data-ui="episode-list-item"][data-watched] {
+  opacity: 0.72;
+}
+
+[data-ui="episode-card"]:is(:hover, :focus-visible),
+[data-ui="episode-list-item"]:is(:hover, :focus-visible) {
+  opacity: 1;
   background-color: var(--a60-surface-elevated) !important;
   border-radius: var(--a60-radius);
 }
 
 /* ==========================================================================
-   7. VIDEO-PLAYER
+   9. STREAM- / VERSIONSAUSWAHL (Klar & stressfrei für 60+)
+   ========================================================================== */
+
+dialog[data-name="versions"] {
+  border: 2px solid var(--a60-border-strong) !important;
+  border-radius: 16px !important;
+}
+
+[data-ui="versions-quick-filter"] {
+  min-height: 40px !important;
+  padding: 6px 16px !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  border-radius: 10px !important;
+}
+
+[data-ui="versions-quick-filter"][aria-selected="true"] {
+  background-color: var(--a60-accent) !important;
+  color: var(--a60-accent-ink) !important;
+}
+
+[data-ui="version"] {
+  padding: 14px 16px !important;
+  border-radius: 12px !important;
+  border: 2px solid var(--a60-border-subtle) !important;
+  margin-bottom: 8px;
+  transition: border-color var(--a60-transition), background-color var(--a60-transition);
+}
+
+/* Sofort abspielbare (gecachte) Streams dezent markieren */
+[data-ui="version"][data-cached] {
+  border-left: 5px solid var(--a60-accent) !important;
+}
+
+[data-ui="version"]:is(:hover, :focus, :focus-visible, :focus-within) {
+  background-color: var(--a60-surface-elevated) !important;
+  border-color: var(--a60-focus-ring) !important;
+}
+
+[data-ui="version-name"] {
+  font-size: 1.08rem !important;
+  font-weight: 700 !important;
+  color: var(--a60-text-primary) !important;
+}
+
+[data-ui="version-description"] {
+  font-size: 0.96rem !important;
+  line-height: 1.4 !important;
+  color: var(--a60-text-secondary) !important;
+}
+
+/* ==========================================================================
+   10. VIDEO-PLAYER
    ========================================================================== */
 
 [data-ui="player-title"] {
@@ -514,12 +726,12 @@ button[data-ui="media-row-nav"]:focus-visible {
 }
 
 /* ==========================================================================
-   8. TV-SPEZIFISCHE FEINABSTIMMUNG (Android TV, webOS, Tizen)
+   11. TV-SPEZIFISCHE FEINABSTIMMUNG (Android TV, webOS, Tizen)
    ========================================================================== */
 
 html[data-tv] {
   --a60-hero-height: clamp(230px, 31vh, 355px);
-  --a60-card-target-height: clamp(145px, 19vh, 220px);
+  --a60-card-target-height: clamp(146px, 19vh, 220px);
   --a60-wide-target-height: clamp(108px, 14.2vh, 165px);
 }
 
@@ -530,7 +742,7 @@ html[data-tv] :focus-visible {
 }
 
 /* ==========================================================================
-   9. BARRIEREFREIHEIT: REDUZIERTE BEWEGUNG
+   12. BARRIEREFREIHEIT: REDUZIERTE BEWEGUNG
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -539,3 +751,24 @@ html[data-tv] :focus-visible {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================================================
+   13. OPTIONAL: SENIOR-MODUS "WENIGER IST MEHR" (bei Bedarf entkommentieren)
+   Blendet selten genutzte Profi-Menüpunkte & Detail-Buttons aus.
+   Einfach die Kommentarzeichen /* und */ um den Block entfernen.
+   ========================================================================== */
+
+/*
+[data-ui="nav-item"][data-name="party"],
+[data-ui="nav-item"][data-name="activity"],
+[data-ui="nav-item"][data-name="calendar"],
+[data-ui="sidebar"] .UI-VerticalMenu__item[data-name="party"],
+[data-ui="sidebar"] .UI-VerticalMenu__item[data-name="activity"],
+[data-ui="sidebar"] .UI-VerticalMenu__item[data-name="calendar"],
+[data-ui="item-action"][data-name="party"],
+[data-ui="item-action"][data-name="play-on"],
+[data-ui="item-action"][data-name="random"],
+[data-ui="item-action"][data-name="drop"] {
+  display: none !important;
+}
+*/
